@@ -34,10 +34,10 @@ public class CuentaBancaria {
 	}
 	
 	public double getSaldoActual() throws SaldoNegativoException {
-		final double saldoOperaciones = operaciones.stream()
-				.map(Operacion::getImporte)
-				.reduce(Double::sum)
-				.orElse(0.0);
+		double saldoOperaciones = 0.0;
+		for (Operacion o : operaciones) {
+			saldoOperaciones += o.getImporte();
+		}
 		double saldoFinal = saldoInicial + saldoOperaciones;
 		if (!admiteDescubierto && saldoFinal < 0) {
 			throw new SaldoNegativoException();
@@ -46,4 +46,35 @@ public class CuentaBancaria {
 		return saldoRedondeado.doubleValue();
 	}
 
+	public String getNumeroCuenta() {
+		return numeroCuenta;
+	}
+
+	public void setNumeroCuenta(String numeroCuenta) {
+		this.numeroCuenta = numeroCuenta;
+	}
+
+	public double getSaldoInicial() {
+		return saldoInicial;
+	}
+
+	public void setSaldoInicial(double saldoInicial) {
+		this.saldoInicial = saldoInicial;
+	}
+
+	public boolean isAdmiteDescubierto() {
+		return admiteDescubierto;
+	}
+
+	public void setAdmiteDescubierto(boolean admiteDescubierto) {
+		this.admiteDescubierto = admiteDescubierto;
+	}
+
+	public List<Operacion> getOperaciones() {
+		return operaciones;
+	}
+
+	public void setOperaciones(List<Operacion> operaciones) {
+		this.operaciones = operaciones;
+	}
 }
