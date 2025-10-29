@@ -13,6 +13,7 @@ public class CuentaBancaria {
 	public CuentaBancaria(String numeroCuenta, double saldoInicial) {
 		this.numeroCuenta = numeroCuenta;
 		this.saldoInicial = saldoInicial;
+		this.admiteDescubierto = false;
 		operaciones = new ArrayList<>();
 	}
 		
@@ -47,9 +48,9 @@ public class CuentaBancaria {
 			saldoActual += o.getImporte();
 		}
 
-		if(saldoActual < 0)
+		if(!admiteDescubierto && saldoActual < 0)
 			throw new SaldoNegativoException();
 
-		return Math.round(saldoActual);
+		return saldoActual;
 	}
 }
