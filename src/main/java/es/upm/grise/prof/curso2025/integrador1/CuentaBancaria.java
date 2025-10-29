@@ -9,18 +9,21 @@ public class CuentaBancaria {
 	double saldoInicial;
 	boolean admiteDescubierto;
 	List<Operacion> operaciones;
+
 	
 	//
 	// CUERPO DEL EXAMEN
 	//
 	
 	public CuentaBancaria(String numeroCuenta, double saldoInicial) {
-		
-		// TODO: Realizar
+		this.operaciones = new ArrayList<>();
+		this.saldoInicial = saldoInicial;
+		this.numeroCuenta = numeroCuenta;
 		
 	}
 		
-	public void addOperacion(Operacion operacion) {
+	public void addOperacion(Operacion operacion) throws OperacionNulaException {
+		if(operacion == null) throw new OperacionNulaException();
 		
 		// TODO: Realizar
 		
