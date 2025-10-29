@@ -22,17 +22,30 @@ public class CuentaBancaria {
 		
 	}
 		
-	public void addOperacion(Operacion operacion) throws OperacionNulaException {
+	public void addOperacion(Operacion operacion) throws OperacionNulaException, OperacionDuplicadaException {
 		if(operacion == null) throw new OperacionNulaException();
-		
-		// TODO: Realizar
+		boolean contieneId = false;
+		for(int i = 0; i < this.operaciones.size() && !contieneId; i++) {
+			contieneId = this.operaciones.get(i).getId() == operacion.getId();
+		}
+
+		if (contieneId) {
+			throw new OperacionDuplicadaException();
+		}else{
+			this.operaciones.add(operacion);
+		}
 		
 	}
 	
-	public double getSaldoActual() {
+	public double getSaldoActual() throws SaldoNegativoException {
+		double saldo = this.saldoInicial;
+		for(Operacion op : this.operaciones) {
+			saldo += op.getImporte();
+		}
+
+		if (saldo < 0.0 && !this.admiteDescubierto) throw new SaldoNegativoException();
 		
-		// TODO: Realizar
-		return 0;
+		return Math.round(saldo * 100.0) / 100.0; // 2 decimales
 	}
 
 }
