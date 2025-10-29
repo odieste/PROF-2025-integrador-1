@@ -1,0 +1,5 @@
+# Created at 2025-10-29T20:08:50.974
+Boot Manifest-JAR contains absolute paths in classpath 'd:\Descargas\M\PIS\PROF-2025-integrador-1\src\es\upm\grise\prof\curso2025\integrador1\demo\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+
