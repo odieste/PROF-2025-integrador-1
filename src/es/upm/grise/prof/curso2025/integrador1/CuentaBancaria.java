@@ -15,21 +15,39 @@ public class CuentaBancaria {
 	//
 	
 	public CuentaBancaria(String numeroCuenta, double saldoInicial) {
-		
-		// TODO: Realizar
-		
+		this.numeroCuenta = numeroCuenta;
+		this.saldoInicial = saldoInicial;
+		this.admiteDescubierto = false;
+		this.operaciones = new ArrayList<>();		
 	}
 		
-	public void addOperacion(Operacion operacion) {
-		
-		// TODO: Realizar
-		
+	public void addOperacion(Operacion operacion) throws OperacionNulaException, OperacionDuplicadaException {
+
+    if (operacion == null) {
+        throw new OperacionNulaException("La operación no puede ser nula");
+    }
+    for (Operacion op : operaciones) {
+        if (op.getId() == operacion.getId()) {
+            throw new OperacionDuplicadaException("Ya existe una operación con el id " + operacion.getId());
+        }
+    }
+    operaciones.add(operacion);
 	}
 	
-	public double getSaldoActual() {
-		
-		// TODO: Realizar
-		return 0;
+	public double getSaldoActual() throws SaldoNegativoException {
+	double saldo = saldoInicial;
+
+    for (Operacion op : operaciones) {
+        saldo += op.getImporte(); 
+    }
+
+    if (!admiteDescubierto && saldo < 0) {
+        throw new SaldoNegativoException("El saldo sería negativo y la cuenta no admite descubierto");
+    }
+
+    saldo = Math.round(saldo * 100.0) / 100.0;
+
+    return saldo;
 	}
 
 }
